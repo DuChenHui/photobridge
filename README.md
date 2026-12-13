@@ -22,6 +22,7 @@ PhotoBridge 是一个局域网照片直传工具。手机拍照或选择照片�
 - 手机普通模式与题目模式
 - 题目模式全屏框选，支持移动选框、拖动四角调整
 - 题目框选默认需要确认，也可关闭确认并在松手后直接裁剪发送
+- 拍照设置支持静音快门
 - 局域网设备令牌鉴权，电脑端可撤销单个设备
 - Electron 托盘运行，关闭窗口后仍可接收照片
 
@@ -29,8 +30,8 @@ PhotoBridge 是一个局域网照片直传工具。手机拍照或选择照片�
 
 预编译安装文件发布在仓库的 **GitHub Releases** 页面：
 
-- [PhotoBridge Windows Portable](https://github.com/DuChenHui/photobridge/releases/download/v1.0.3/PhotoBridge-Windows-1.0.2-Portable.exe)
-- [PhotoBridge Android APK](https://github.com/DuChenHui/photobridge/releases/download/v1.0.3/PhotoBridge-Android-1.0.3.apk)
+- [PhotoBridge Windows Portable](https://github.com/DuChenHui/photobridge/releases/download/v1.0.4/PhotoBridge-Windows-1.0.2-Portable.exe)
+- [PhotoBridge Android APK](https://github.com/DuChenHui/photobridge/releases/download/v1.0.4/PhotoBridge-Android-1.0.4.apk)
 - [全部 Releases](https://github.com/DuChenHui/photobridge/releases)
 
 Android APK 当前使用本地调试证书签名，适合自用和侧载，不用于 Google Play 发布。
@@ -63,6 +64,8 @@ Android APK 当前使用本地调试证书签名，适合自用和侧载，不�
 5. 点击“发送题目”，只上传框选区域。
 
 打开相机设置并关闭“框选后需要确认”后，拖动松手会自动裁剪并发送。
+
+相机设置中的“拍照静音”只控制应用内拍照的快门声，不修改手机系统音量或其他应用。
 
 ### 自动粘贴
 

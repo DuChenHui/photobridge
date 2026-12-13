@@ -7,6 +7,7 @@ const PREFERENCES_KEY = '@photobridge/preferences/v1';
 const DEFAULT_PREFERENCES: MobilePreferences = {
   questionMode: false,
   confirmBeforeSend: true,
+  silentShutter: false,
 };
 
 export async function loadConnection(): Promise<Connection | null> {
@@ -54,6 +55,10 @@ export async function loadPreferences(): Promise<MobilePreferences> {
         typeof parsed.confirmBeforeSend === 'boolean'
           ? parsed.confirmBeforeSend
           : DEFAULT_PREFERENCES.confirmBeforeSend,
+      silentShutter:
+        typeof parsed.silentShutter === 'boolean'
+          ? parsed.silentShutter
+          : DEFAULT_PREFERENCES.silentShutter,
     };
   } catch {
     return DEFAULT_PREFERENCES;

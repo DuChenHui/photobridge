@@ -32,4 +32,5 @@ export type PendingPhoto = {
 export type MobilePreferences = {
   questionMode: boolean;
   confirmBeforeSend: boolean;
+  silentShutter: boolean;
 };

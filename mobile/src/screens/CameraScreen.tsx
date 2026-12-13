@@ -44,6 +44,7 @@ export function CameraScreen({ connection, onUnpair }: Props) {
   const [cropPhoto, setCropPhoto] = useState<PendingPhoto | null>(null);
   const [questionMode, setQuestionMode] = useState(false);
   const [confirmBeforeSend, setConfirmBeforeSend] = useState(true);
+  const [silentShutter, setSilentShutter] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -64,6 +65,7 @@ export function CameraScreen({ connection, onUnpair }: Props) {
     loadPreferences().then((preferences) => {
       setQuestionMode(preferences.questionMode);
       setConfirmBeforeSend(preferences.confirmBeforeSend);
+      setSilentShutter(preferences.silentShutter);
     });
   }, []);
 
@@ -116,6 +118,7 @@ export function CameraScreen({ connection, onUnpair }: Props) {
       const picture = await cameraRef.current.takePictureAsync({
         quality: 0.9,
         skipProcessing: false,
+        shutterSound: !silentShutter,
       });
       if (!picture?.uri) {
         throw new Error('相机没有返回照片。');
@@ -176,13 +179,16 @@ export function CameraScreen({ connection, onUnpair }: Props) {
   async function persistPreferences(next: {
     questionMode?: boolean;
     confirmBeforeSend?: boolean;
+    silentShutter?: boolean;
   }) {
     const preferences = {
       questionMode: next.questionMode ?? questionMode,
       confirmBeforeSend: next.confirmBeforeSend ?? confirmBeforeSend,
+      silentShutter: next.silentShutter ?? silentShutter,
     };
     setQuestionMode(preferences.questionMode);
     setConfirmBeforeSend(preferences.confirmBeforeSend);
+    setSilentShutter(preferences.silentShutter);
     await savePreferences(preferences);
   }
 
@@ -463,6 +469,21 @@ export function CameraScreen({ connection, onUnpair }: Props) {
                 accessibilityLabel="框选后需要确认"
                 value={confirmBeforeSend}
                 onValueChange={(value) => persistPreferences({ confirmBeforeSend: value })}
+                trackColor={{ false: '#46544E', true: colors.teal }}
+                thumbColor={colors.white}
+              />
+            </View>
+            <View style={styles.settingsRow}>
+              <View style={styles.settingsCopy}>
+                <Text style={styles.settingsRowTitle}>拍照静音</Text>
+                <Text style={styles.settingsRowText}>
+                  开启后拍照不播放系统快门声，适用于会议、课堂等安静环境。
+                </Text>
+              </View>
+              <Switch
+                accessibilityLabel="拍照静音"
+                value={silentShutter}
+                onValueChange={(value) => persistPreferences({ silentShutter: value })}
                 trackColor={{ false: '#46544E', true: colors.teal }}
                 thumbColor={colors.white}
               />

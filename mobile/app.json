@@ -2,7 +2,7 @@
   "expo": {
     "name": "PhotoBridge",
     "slug": "photobridge",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "photobridge",
@@ -26,7 +26,7 @@
     },
     "android": {
       "package": "com.photobridge.mobile",
-      "versionCode": 4,
+      "versionCode": 5,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ],
