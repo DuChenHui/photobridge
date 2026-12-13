@@ -1,0 +1,53 @@
+{
+  "name": "photobridge-desktop",
+  "version": "1.0.2",
+  "description": "Receive phone photos over the local network and copy them to the desktop clipboard.",
+  "main": "electron/main.js",
+  "author": "PhotoBridge",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/server.test.js",
+    "pack": "electron-builder --win portable",
+    "dist": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide": "^0.468.0",
+    "multer": "^2.0.2",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.photobridge.desktop",
+    "productName": "PhotoBridge",
+    "asar": true,
+    "asarUnpack": [
+      "electron/auto-paste.ps1"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "PhotoBridge-${version}-portable.${ext}"
+    }
+  }
+}

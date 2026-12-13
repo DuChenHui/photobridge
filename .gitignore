@@ -1,0 +1,41 @@
+# Dependencies
+**/node_modules/
+
+# Build output
+desktop/release/
+mobile/android/
+mobile/ios/
+mobile/.expo/
+mobile/dist/
+**/build/
+**/.gradle/
+**/.cxx/
+**/__pycache__/
+
+# Local artifacts and temporary files
+outputs/
+work/
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+**/config.json
+**/keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo

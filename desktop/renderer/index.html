@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhotoBridge</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-lockup">
+          <div class="brand-icon">
+            <i data-lucide="scan-line" aria-hidden="true"></i>
+          </div>
+          <div>
+            <div class="brand-name">PhotoBridge</div>
+            <div class="brand-note">本机照片接收站</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div id="serverStatus" class="status-pill">
+            <span class="status-dot"></span>
+            <span id="serverStatusText">正在启动接收服务</span>
+          </div>
+          <button id="openFolderTop" class="secondary-button" type="button" title="打开照片保存目录">
+            <i data-lucide="folder-open" aria-hidden="true"></i>
+            <span>打开照片目录</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="connect-panel">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">LAN PAIRING</div>
+              <h1>连接手机</h1>
+            </div>
+            <button
+              id="rotatePairCode"
+              class="icon-button"
+              type="button"
+              title="刷新配对二维码"
+              aria-label="刷新配对二维码"
+            >
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="pairing-grid">
+            <div class="qr-column">
+              <div id="qrShell" class="qr-shell">
+                <img id="qrCode" alt="手机配对二维码" />
+                <div id="qrPlaceholder" class="qr-placeholder">
+                  <i data-lucide="wifi-off" aria-hidden="true"></i>
+                  <span>未找到可用局域网</span>
+                </div>
+              </div>
+              <div class="pair-code-block">
+                <span class="field-caption">手动配对码</span>
+                <strong id="pairCode">----</strong>
+              </div>
+            </div>
+
+            <div class="pairing-details">
+              <div class="steps">
+                <div class="step">
+                  <span class="step-number">1</span>
+                  <div>
+                    <strong>打开手机应用</strong>
+                    <p>手机和电脑连接同一个 Wi-Fi。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <span class="step-number">2</span>
+                  <div>
+                    <strong>扫描左侧二维码</strong>
+                    <p id="pairPrompt">配对成功后即可直接拍照发送。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="network-control">
+                <label for="networkSelect">电脑网络地址</label>
+                <div class="select-row">
+                  <select id="networkSelect" aria-label="选择电脑网络地址"></select>
+                  <button
+                    id="openFolderInline"
+                    class="square-button"
+                    type="button"
+                    title="打开照片保存目录"
+                    aria-label="打开照片保存目录"
+                  >
+                    <i data-lucide="folder" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <code id="endpoint">等待网络</code>
+              </div>
+
+              <div class="firewall-note">
+                <i data-lucide="shield-alert" aria-hidden="true"></i>
+                <p>Windows 首次询问防火墙权限时，请允许“专用网络”访问，否则手机无法连接。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="receipts-panel">
+          <div class="section-heading compact-heading">
+            <div>
+              <div class="eyebrow">TRANSFERS</div>
+              <h2>最近接收</h2>
+            </div>
+            <span id="receiptCount" class="count-label">0 张</span>
+          </div>
+
+          <div id="recentEmpty" class="empty-state">
+            <div class="empty-icon">
+              <i data-lucide="image-plus" aria-hidden="true"></i>
+            </div>
+            <strong>还没有收到照片</strong>
+            <p>手机拍照后会自动出现在这里，同时进入电脑剪贴板。</p>
+          </div>
+          <div id="recentList" class="recent-list" aria-live="polite"></div>
+        </section>
+
+        <aside class="side-rail">
+          <section class="rail-card clipboard-card">
+            <div class="rail-card-heading">
+              <div class="rail-icon coral">
+                <i data-lucide="clipboard-check" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3>输出状态</h3>
+                <p>接收后自动处理</p>
+              </div>
+            </div>
+            <div class="output-row">
+              <span class="output-label">
+                <i data-lucide="clipboard" aria-hidden="true"></i>
+                Windows 剪贴板
+              </span>
+              <span id="clipboardState" class="mini-status neutral">等待照片</span>
+            </div>
+            <div class="output-row">
+              <span class="output-label">
+                <i data-lucide="hard-drive" aria-hidden="true"></i>
+                日期归档
+              </span>
+              <span id="archiveState" class="mini-status ready">已启用</span>
+            </div>
+            <div class="output-row">
+              <span class="output-label">
+                <i data-lucide="keyboard" aria-hidden="true"></i>
+                前台自动粘贴
+              </span>
+              <span id="autoPasteState" class="mini-status neutral">等待照片</span>
+            </div>
+            <div id="lastPreview" class="last-preview is-empty">
+              <img id="lastPreviewImage" alt="" />
+              <div class="preview-empty">
+                <i data-lucide="camera" aria-hidden="true"></i>
+                <span>最近照片预览</span>
+              </div>
+              <div class="preview-meta">
+                <strong id="lastPhotoName">暂无照片</strong>
+                <span id="lastPhotoTime">--</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="rail-card">
+            <div class="rail-card-heading">
+              <div class="rail-icon teal">
+                <i data-lucide="folder-clock" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3>保存位置</h3>
+                <p>按年 / 月 / 日归档</p>
+              </div>
+            </div>
+            <button id="savePath" class="path-button" type="button" title="打开照片保存目录">
+              <span id="saveRoot">正在读取</span>
+            </button>
+            <div class="button-row">
+              <button id="changeFolder" class="secondary-button grow" type="button">
+                <i data-lucide="folder-cog" aria-hidden="true"></i>
+                <span>更改位置</span>
+              </button>
+              <button id="openFolderSide" class="secondary-button grow" type="button">
+                <i data-lucide="external-link" aria-hidden="true"></i>
+                <span>打开目录</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="rail-card">
+            <div class="rail-card-heading">
+              <div class="rail-icon ink">
+                <i data-lucide="smartphone" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3>已配对设备</h3>
+                <p id="deviceSummary">暂无设备</p>
+              </div>
+            </div>
+            <div id="deviceList" class="device-list"></div>
+            <div class="preference-row">
+              <div>
+                <strong>关闭时留在托盘</strong>
+                <p>后台继续接收照片</p>
+              </div>
+              <label class="toggle">
+                <input id="trayToggle" type="checkbox" />
+                <span class="toggle-track">
+                  <span class="toggle-thumb"></span>
+                </span>
+              </label>
+            </div>
+            <div class="preference-row">
+              <div>
+                <strong>接收后自动粘贴</strong>
+                <p>仅当前台不是 PhotoBridge</p>
+              </div>
+              <label class="toggle">
+                <input id="autoPasteToggle" type="checkbox" />
+                <span class="toggle-track">
+                  <span class="toggle-thumb"></span>
+                </span>
+              </label>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <span><i data-lucide="lock-keyhole" aria-hidden="true"></i> 仅在本机局域网内传输</span>
+        <span id="versionLabel">PhotoBridge</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <i data-lucide="info" aria-hidden="true"></i>
+      <span id="toastText"></span>
+    </div>
+
+    <script src="../node_modules/lucide/dist/umd/lucide.min.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

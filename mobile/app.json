@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "PhotoBridge",
+    "slug": "photobridge",
+    "version": "1.0.3",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "photobridge",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#101815",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#101815"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.photobridge.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "用于扫描电脑配对二维码和拍摄照片。",
+        "NSLocalNetworkUsageDescription": "用于发现并连接同一局域网内的电脑。",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.photobridge.mobile",
+      "versionCode": 4,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#101815",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "允许 PhotoBridge 使用相机扫描配对二维码并拍照。",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "允许 PhotoBridge 选择照片并发送到电脑。"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
