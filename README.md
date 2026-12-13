@@ -1,5 +1,7 @@
 # PhotoBridge
 
+[![CI](https://github.com/DuChenHui/photobridge/actions/workflows/ci.yml/badge.svg)](https://github.com/DuChenHui/photobridge/actions/workflows/ci.yml)
+
 PhotoBridge 是一个局域网照片直传工具。手机拍照或选择照片后，照片会发送到同一 Wi-Fi 下的电脑，自动进入 Windows 剪贴板并按日期归档。
 
 照片不经过云端，适合把手机扫描、题目、文档或生活照片快速送到电脑。
@@ -27,8 +29,9 @@ PhotoBridge 是一个局域网照片直传工具。手机拍照或选择照片�
 
 预编译安装文件发布在仓库的 **GitHub Releases** 页面：
 
-- `PhotoBridge-Windows-<version>-Portable.exe`
-- `PhotoBridge-Android-<version>.apk`
+- [PhotoBridge Windows Portable](https://github.com/DuChenHui/photobridge/releases/download/v1.0.3/PhotoBridge-Windows-1.0.2-Portable.exe)
+- [PhotoBridge Android APK](https://github.com/DuChenHui/photobridge/releases/download/v1.0.3/PhotoBridge-Android-1.0.3.apk)
+- [全部 Releases](https://github.com/DuChenHui/photobridge/releases)
 
 Android APK 当前使用本地调试证书签名，适合自用和侧载，不用于 Google Play 发布。
 
